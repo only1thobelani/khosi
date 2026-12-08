@@ -4,17 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Khosi — Model</title>
-  <meta name="claude:search" content="A model portfolio website with a full-screen hero, a filterable black and white photo gallery, a booking availability calendar showing open, held and booked dates, travel alerts for the cities she visits, and a rates section. Styled like a fashion editorial in ivory, cream, champagne gold and soft red, with a dark mode." />
+  <meta name="claude:search" content="A model portfolio website with a full-screen hero, a filterable black and white photo gallery, a booking availability calendar showing open, held and booked dates, travel alerts for the cities she visits, and a rates section. Styled like a fashion editorial in ivory, cream, champagne gold and soft mocha neutrals." />
   <meta name="description" content="Portfolio, availability and rates for Khosi, model based in Johannesburg." />
   <meta name="theme-color" content="#fbf7f0" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
-    /* Runs before the page paints: apply the saved theme, and skip the intro
-       only for visitors who prefer less motion. */
+    /* Runs before the page paints: skip the intro only for visitors
+       who prefer less motion. */
     (function () {
       var r = document.documentElement;
       try {
-        if (localStorage.getItem("theme") === "dark") r.dataset.theme = "dark";
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("no-intro");
       } catch (e) {}
     })();
@@ -43,7 +42,6 @@
       <a href="#availability">Availability</a>
       <a href="#rates">Rates</a>
       <a href="#book" class="nav-cta">Book</a>
-      <button class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode"></button>
     </nav>
   </header>
 

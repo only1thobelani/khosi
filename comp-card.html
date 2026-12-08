@@ -12,38 +12,38 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Jost", Arial, sans-serif; font-weight: 300;
-      background: #2a1418; color: #141210;
+      background: #e9dfd1; color: #141210;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .toolbar {
       display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;
-      padding: 1rem; color: #f2ebe5; font-size: .85rem; text-align: center;
+      padding: 1rem; color: #5c5650; font-size: .85rem; text-align: center;
     }
     .toolbar button {
       font: 400 .72rem "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase;
-      background: #b3122e; color: #fff; border: none; padding: .9rem 1.6rem; cursor: pointer;
+      background: #8c6d4f; color: #fff; border: none; padding: .9rem 1.6rem; cursor: pointer;
     }
-    .back { color: #f2ebe5; text-decoration: none; letter-spacing: .1em; }
+    .back { color: #5c5650; text-decoration: none; letter-spacing: .1em; }
     .sheet-wrap { overflow-x: auto; padding: 0 1rem 2rem; }
     .card {
       width: 297mm; height: 210mm; margin: 0 auto;
       background: #f7f3ee;
       display: grid; grid-template-columns: 1fr 1fr;
-      box-shadow: 0 30px 80px rgba(0,0,0,.5);
+      box-shadow: 0 30px 80px rgba(59,44,34,.18);
     }
     .photo { background-size: cover; background-position: center; }
     .ph {
       background:
-        radial-gradient(ellipse at 30% 20%, rgba(255,120,130,.35), transparent 55%),
-        linear-gradient(135deg, #b8545e, #6e1423 55%, #1c0609);
+        radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 55%),
+        linear-gradient(135deg, #ede1d1, #c9ae92 55%, #7d6450);
     }
-    .ph.alt { background: radial-gradient(ellipse at 60% 30%, rgba(255,140,150,.3), transparent 55%), linear-gradient(135deg, #3a1a1e, #1a0d0f 60%, #0b0607); }
+    .ph.alt { background: radial-gradient(ellipse at 60% 30%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f2e9dc, #d6c3a8 60%, #9a8068); }
     .right { padding: 14mm 14mm 12mm; display: flex; flex-direction: column; }
-    .eyebrow { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: #b3122e; }
+    .eyebrow { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: #8c6d4f; }
     h1 { font: 400 58pt/1 "Cormorant Garamond", serif; letter-spacing: .04em; margin: 3mm 0 1mm; }
-    h1::first-letter { color: #b3122e; }
+    h1::first-letter { color: #8c6d4f; }
     .loc { font: italic 14pt "Cormorant Garamond", serif; color: #5c5650; }
-    .rule { width: 18mm; height: .6mm; background: #b3122e; margin: 6mm 0; }
+    .rule { width: 18mm; height: .6mm; background: #8c6d4f; margin: 6mm 0; }
     .stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
     .stats span { display: block; font-size: 7pt; letter-spacing: .22em; text-transform: uppercase; color: #5c5650; }
     .stats strong { font: 500 15pt "Cormorant Garamond", serif; }
@@ -52,7 +52,7 @@
     @media print {
       body { background: none; }
       .toolbar { display: none; }
-      .back { color: #f2ebe5; text-decoration: none; letter-spacing: .1em; }
+      .back { color: #5c5650; text-decoration: none; letter-spacing: .1em; }
     .sheet-wrap { padding: 0; overflow: visible; }
       .card { box-shadow: none; zoom: 1 !important; }
     }
