@@ -61,6 +61,24 @@ const BOOKINGS = [
 ];
 
 /* ----------------------------------------------------------
+   TRAVEL  (sample trips — replace with her real travel dates)
+   When she's in another city or town, list it here.
+   The site then shows:
+     • an alert on the main photo for the next trip,
+     • an "On tour" panel above the calendar (tap to expand),
+     • a gold line on those days in the calendar,
+     • a note in the booking form for those dates.
+   Trips disappear by themselves once the end date has passed.
+   "note" is optional.
+   ---------------------------------------------------------- */
+const TRAVEL = [
+  { city: "Durban",    region: "KwaZulu-Natal", start: "2026-12-18", end: "2026-12-21",
+    note: "Open for castings, shoots and appearances. No travel fees for bookings in Durban on these dates." },
+  { city: "Cape Town", region: "Western Cape",  start: "2027-01-06", end: "2027-01-12",
+    note: "In town for Cape Town Fashion Week. A few dates are still open for shoots and fittings." }
+];
+
+/* ----------------------------------------------------------
    RATES  (placeholder figures — set her real rates)
    ---------------------------------------------------------- */
 const RATES = [

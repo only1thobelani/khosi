@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Khosi — Model</title>
-  <meta name="claude:search" content="A model portfolio website with a full-screen hero, a filterable black and white photo gallery, a booking availability calendar showing open, held and booked dates, and a rates section. Styled like a fashion editorial in cream, oxblood and lipstick red, with a dark mode." />
+  <meta name="claude:search" content="A model portfolio website with a full-screen hero, a filterable black and white photo gallery, a booking availability calendar showing open, held and booked dates, travel alerts for the cities she visits, and a rates section. Styled like a fashion editorial in ivory, cream, champagne gold and soft red, with a dark mode." />
   <meta name="description" content="Portfolio, availability and rates for Khosi, model based in Johannesburg." />
-  <meta name="theme-color" content="#0f0a0b" />
+  <meta name="theme-color" content="#fbf7f0" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     /* Runs before the page paints: apply the saved theme, and skip the intro
@@ -51,6 +51,7 @@
   <section class="hero" id="top">
     <div class="hero-image placeholder"></div>
     <div class="hero-text">
+      <a href="#travel" class="hero-alert" data-hero-alert hidden><i class="pulse"></i><span></span></a>
       <p class="eyebrow" data-tagline></p>
       <h1 data-name>Khosi</h1>
       <p class="hero-location" data-location></p>
@@ -92,8 +93,20 @@
       <p class="eyebrow">Bookings</p>
       <h2>Availability</h2>
       <p class="section-sub">Pick an open date to send a booking request. Dates marked Booked are already confirmed with clients.</p>
-      <p class="draft-note">Draft preview: the bookings shown are samples.</p>
+      <p class="draft-note">Draft preview: the bookings and travel dates shown are samples.</p>
     </div>
+
+    <details class="travel" id="travel" data-travel hidden>
+      <summary>
+        <span class="travel-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+        <span class="travel-summary">
+          <span class="eyebrow">On tour</span>
+          <strong data-travel-headline></strong>
+        </span>
+        <span class="travel-toggle" aria-hidden="true"></span>
+      </summary>
+      <ul class="travel-list" data-travel-list></ul>
+    </details>
 
     <div class="cal-wrap">
       <div class="calendar">
@@ -111,6 +124,7 @@
           <span><i class="dot dot-hold"></i>Provisional hold</span>
           <span><i class="dot dot-booked"></i>Booked</span>
           <span><i class="dot dot-off"></i>Unavailable</span>
+          <span><i class="dot dot-travel"></i>In another city</span>
         </div>
       </div>
 

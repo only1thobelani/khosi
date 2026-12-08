@@ -153,6 +153,57 @@
     return new Date(y, m - 1, d).toLocaleDateString("en-ZA", opts);
   };
 
+  /* ---------- Travel ---------- */
+  const TRIPS = (typeof TRAVEL === "undefined" ? [] : TRAVEL)
+    .filter(t => t.city && t.start && (t.end || t.start) >= todayIso)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const tripFor = dateIso => TRIPS.find(t => dateIso >= t.start && dateIso <= (t.end || t.start));
+  const tripDates = t => {
+    const [sy, sm] = t.start.split("-"), end = t.end || t.start, [ey, em] = end.split("-");
+    if (end === t.start) return prettyDate(t.start, { day: "numeric", month: "short" });
+    if (sy === ey && sm === em) return prettyDate(t.start, { day: "numeric" }) + "–" + prettyDate(end, { day: "numeric", month: "short" });
+    return prettyDate(t.start, { day: "numeric", month: "short" }) + " – " + prettyDate(end, { day: "numeric", month: "short" });
+  };
+  const daysUntil = dateIso => {
+    const [y, m, d] = dateIso.split("-").map(Number);
+    return Math.round((new Date(y, m - 1, d) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  };
+  const isNow = t => t.start <= todayIso;
+  const tripHeadline = t => isNow(t)
+    ? `Now in ${t.city} until ${prettyDate(t.end || t.start, { day: "numeric", month: "short" })}`
+    : `Coming to ${t.city} · ${tripDates(t)}`;
+
+  function renderTravel() {
+    const panel = $("[data-travel]"), alert = $("[data-hero-alert]");
+    if (!TRIPS.length) return;
+    const next = TRIPS[0];
+    alert.hidden = false;
+    $("span", alert).textContent = tripHeadline(next);
+    alert.addEventListener("click", () => { panel.open = true; });
+
+    panel.hidden = false;
+    $("[data-travel-headline]").innerHTML = esc(tripHeadline(next)) +
+      (TRIPS.length > 1 ? ` <em class="more">+${TRIPS.length - 1} more ${TRIPS.length > 2 ? "trips" : "trip"}</em>` : "");
+    $("[data-travel-list]").innerHTML = TRIPS.map((t, i) => {
+      const n = daysUntil(t.start);
+      const when = isNow(t) ? "Here now" : n === 1 ? "Tomorrow" : n < 14 ? `In ${n} days` : "Upcoming";
+      return `<li class="${isNow(t) ? "now" : ""}">
+        <div class="trip-when"><span>${esc(tripDates(t))}</span><em>${when}</em></div>
+        <div class="trip-what">
+          <h4>${esc(t.city)}${t.region ? `<small>${esc(t.region)}</small>` : ""}</h4>
+          ${t.note ? `<p>${esc(t.note)}</p>` : ""}
+        </div>
+        <a href="#book" class="btn btn-line" data-trip="${i}">Book in ${esc(t.city)}</a>
+      </li>`;
+    }).join("");
+    $$("[data-trip]").forEach(a => a.addEventListener("click", () => {
+      const t = TRIPS[a.dataset.trip];
+      $('[name="date"]').value = t.start > todayIso ? t.start : todayIso;
+      $('[name="location"]').value = t.city;
+      checkDate();
+    }));
+  }
+
   let viewY = now.getFullYear(), viewM = now.getMonth();
   let selected = null;
 
@@ -172,9 +223,11 @@
       const status = b ? b.status : "open";
       const cls = ["day", past ? "past" : status];
       if (dIso === todayIso) cls.push("today");
+      const trip = !past && tripFor(dIso);
+      if (trip) cls.push("on-tour");
       if (dIso === selected) cls.push("selected");
       html += `<button class="${cls.join(" ")}" data-date="${dIso}" ${past ? "disabled" : ""}
-                 aria-label="${prettyDate(dIso)}: ${STATUS[status].label}">
+                 aria-label="${prettyDate(dIso)}: ${STATUS[status].label}${trip ? ", in " + esc(trip.city) : ""}">
                  <span>${d}</span>${past ? "" : `<small>${STATUS[status].short}</small>`}
                </button>`;
     }
@@ -189,6 +242,8 @@
     const status = b ? b.status : "open";
     let body = `<p class="eyebrow">Selected date</p><h4>${prettyDate(dIso)}</h4>
                 <span class="status-pill">${STATUS[status].label}</span>`;
+    const trip = tripFor(dIso);
+    if (trip) body += `<p class="travel-note">In ${esc(trip.city)} · ${esc(tripDates(trip))}</p>`;
     if (status === "open") {
       body += `<p class="day-detail-text">This date is open for bookings.</p>
                <a href="#book" class="btn btn-red" data-book-date="${dIso}">Request this date</a>`;
@@ -200,7 +255,11 @@
     }
     $("[data-day-detail]").innerHTML = body;
     const btn = $("[data-book-date]");
-    if (btn) btn.addEventListener("click", () => { $('[name="date"]').value = dIso; checkDate(); });
+    if (btn) btn.addEventListener("click", () => {
+      $('[name="date"]').value = dIso;
+      if (trip) $('[name="location"]').value = trip.city;
+      checkDate();
+    });
   }
 
   function renderUpcoming() {
@@ -220,6 +279,7 @@
   $("[data-next]").addEventListener("click", () => { if (++viewM > 11) { viewM = 0; viewY++; } renderCalendar(); });
   renderCalendar();
   renderUpcoming();
+  renderTravel();
 
   /* ---------- Rates ---------- */
   $("[data-rates]").innerHTML = RATES.map(r => `
@@ -244,10 +304,14 @@
 
   function checkDate() {
     const b = dateInput.value && bookingFor(dateInput.value);
-    $("[data-form-warning]").textContent =
+    const t = dateInput.value && tripFor(dateInput.value);
+    const notes = [
       !b ? "" :
       b.status === "hold" ? "Heads up: this date has a provisional hold. Your request will go in as a second option." :
-      "This date is already booked. Please choose another date or send it as a backup request.";
+      "This date is already booked. Please choose another date or send it as a backup request.",
+      t ? `${SITE.name} will be in ${t.city} on this date.` : ""
+    ];
+    $("[data-form-warning]").textContent = notes.filter(Boolean).join(" ");
   }
   dateInput.addEventListener("change", checkDate);
 
