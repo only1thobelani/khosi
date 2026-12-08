@@ -53,8 +53,7 @@ window.KhosiStore = (function () {
       const s = (settings[0] && settings[0].data) || {};
       return {
         live: true,
-        // Her own first photo replaces the stock main photo once she uploads.
-        SITE: Object.assign({}, SITE, s.site || {}, gallery.length && !(s.site || {}).hero ? { hero: null } : {}),
+        SITE: Object.assign({}, SITE, s.site || {}),
         GALLERY: gallery.length ? gallery.map(toPhoto) : GALLERY,   // placeholders until she uploads
         BOOKINGS: calendar.map(toBooking),
         TRAVEL: travel.map(toTrip),

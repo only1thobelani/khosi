@@ -11,15 +11,6 @@ const SITE = {
   instagram: "https://instagram.com/", // <-- replace with her Instagram link
   quote: "Presence is the quiet thing you can't look away from.",
   bio: "Khosi is a Johannesburg-based model working across runway, editorial and commercial campaigns. Known for her poise on the catwalk and her range in front of the camera, she brings calm professionalism and quiet presence to every set.",
-  // Main photo at the top. Leave src empty to use the first gallery photo.
-  // tone "light" = photo on a pale backdrop: dark text, and the backdrop
-  // colour fills the space beside the photo on wide screens.
-  // (Stock placeholder from Unsplash, not Khosi.)
-  hero: {
-    src: "https://images.unsplash.com/photo-1783512784789-9168e3448bed?w=1800&q=80&auto=format",
-    tone: "light",
-    backdrop: "linear-gradient(#dbc1ae, #dfc1aa 70%, #e3c0a5)"
-  },
   stats: [
     { label: "Height", value: "178 cm" },
     { label: "Bust",   value: "82 cm" },

@@ -46,17 +46,12 @@
   $("[data-stats]").innerHTML = SITE.stats
     .map(s => `<li><span>${esc(s.label)}</span><strong>${esc(s.value)}</strong></li>`).join("");
 
-  // Main photo: the one set in SITE.hero, otherwise the first gallery photo
-  const heroSet = SITE.hero && SITE.hero.src ? SITE.hero : null;
-  const heroSrc = heroSet ? heroSet.src : (GALLERY.find(g => g.src) || {}).src;
-  if (heroSrc) {
-    const heroImg = $(".hero-image");
-    heroImg.classList.remove("placeholder");
-    heroImg.style.backgroundImage = `url("${heroSrc}")`;
-  }
-  if (heroSet && heroSet.tone === "light") {
-    root.classList.add("hero-light");
-    if (heroSet.backdrop) $(".hero").style.setProperty("--hero-backdrop", heroSet.backdrop);
+  // Hero uses the first gallery photo if there is one
+  const heroPhoto = GALLERY.find(g => g.src);
+  if (heroPhoto) {
+    const hero = $(".hero-image");
+    hero.classList.remove("placeholder");
+    hero.style.backgroundImage = `url("${heroPhoto.src}")`;
   }
 
   /* ---------- Scroll: progress line, nav style, sticky Book button ---------- */

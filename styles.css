@@ -618,28 +618,3 @@ h2::after {
 }
 
 .footer { align-items: center; }
-
-/* ---------- Light main photo (pale backdrop): dark text, cream fade ---------- */
-.hero-light .hero { color: var(--ink); background: var(--hero-backdrop, var(--paper-2)); }
-.hero-light .hero-image { background-size: contain; background-repeat: no-repeat; background-position: right 6% bottom; }
-.hero-light .hero::after { background: linear-gradient(to right, rgba(246,236,217,.35), transparent 45%); }
-.hero-light .hero .eyebrow { color: var(--accent); }
-.hero-light .hero h1 { text-shadow: none; }
-.hero-light .hero-location { color: var(--ink-soft); }
-.hero-light .btn-ghost { border-color: var(--ink); color: var(--ink); }
-.hero-light .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.hero-light .hero-alert { border-color: rgba(43,35,33,.3); background: rgba(251,245,234,.55); color: var(--ink); }
-.hero-light .hero-alert:hover { background: rgba(251,245,234,.85); border-color: var(--ink); }
-.hero-light .pulse, .hero-light .pulse::after { background: var(--gold); }
-.hero-light .scroll-cue { color: var(--ink-soft); }
-.hero-light .scroll-cue::after { background: var(--accent); }
-.hero-light .nav.on-hero { color: var(--ink); }
-.hero-light .nav.on-hero .logo::first-letter { color: var(--accent); }
-.hero-light .nav.on-hero nav a:hover { color: var(--accent); }
-/* Tablets and phones: the photo fills the screen, with a cream fade behind the text */
-@media (max-width: 900px) {
-  .hero-light .hero-image { background-size: cover; background-position: center 20%; }
-  .hero-light .hero::after {
-    background: linear-gradient(to top, rgba(246,236,217,.97) 0%, rgba(246,236,217,.85) 30%, rgba(246,236,217,0) 58%);
-  }
-}
