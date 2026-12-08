@@ -28,15 +28,30 @@ const SITE = {
    "category" creates the filter tabs above the gallery.
    Leave src empty ("") to show a placeholder tile.
    ---------------------------------------------------------- */
+// STOCK PLACEHOLDERS: free Unsplash photos (unsplash.com/license) so the
+// design can be shown. They are NOT Khosi. Replace with her own photos
+// (or upload hers in the Khosi area once Supabase is connected).
 const GALLERY = [
-  { src: "", caption: "Runway — SA Fashion Week",     shape: "tall",   category: "Runway"     },
-  { src: "", caption: "Editorial — Studio portrait",  shape: "square", category: "Editorial"  },
-  { src: "", caption: "Campaign — Summer collection", shape: "wide",  category: "Commercial" },
-  { src: "", caption: "Beauty — Close-up",           shape: "square", category: "Beauty"     },
-  { src: "", caption: "Editorial — Golden hour",     shape: "tall",   category: "Editorial"  },
-  { src: "", caption: "Commercial — Lifestyle",      shape: "square", category: "Commercial" },
-  { src: "", caption: "Runway — Couture show",       shape: "tall",   category: "Runway"     },
-  { src: "", caption: "Polaroids — Natural",         shape: "wide",   category: "Beauty"     }
+  { src: "https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=1400&q=80&auto=format&fit=crop",
+    caption: "Editorial — Profile in tan", shape: "wide", category: "Editorial" },
+  { src: "https://images.unsplash.com/photo-1747171463083-beb569d68189?w=1400&q=80&auto=format&fit=crop",
+    caption: "Runway — Evening collection", shape: "tall", category: "Runway" },
+  { src: "https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?w=1400&q=80&auto=format&fit=crop",
+    caption: "Editorial — Studio portrait", shape: "square", category: "Editorial" },
+  { src: "https://images.unsplash.com/photo-1632765866070-3fadf25d3d5b?w=1400&q=80&auto=format&fit=crop",
+    caption: "Beauty — Gloss", shape: "square", category: "Beauty" },
+  { src: "https://images.unsplash.com/photo-1747172096828-4052846455e9?w=1400&q=80&auto=format&fit=crop",
+    caption: "Runway — Couture gown", shape: "tall", category: "Runway" },
+  { src: "https://images.unsplash.com/photo-1583147610149-78ac5cb5a303?w=1400&q=80&auto=format&fit=crop",
+    caption: "Commercial — Eyewear", shape: "square", category: "Commercial" },
+  { src: "https://images.unsplash.com/photo-1613876215075-276fd62c89a4?w=1400&q=80&auto=format&fit=crop",
+    caption: "Editorial — Head wrap", shape: "tall", category: "Editorial" },
+  { src: "https://images.unsplash.com/photo-1593351799227-75df2026356b?w=1400&q=80&auto=format&fit=crop",
+    caption: "Beauty — Botanical", shape: "square", category: "Beauty" },
+  { src: "https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=1400&q=80&auto=format&fit=crop",
+    caption: "Commercial — Lifestyle", shape: "wide", category: "Commercial" },
+  { src: "https://images.unsplash.com/photo-1747171503587-5e6c61fc56b5?w=1400&q=80&auto=format&fit=crop",
+    caption: "Runway — Gold", shape: "tall", category: "Runway" }
 ];
 
 /* ----------------------------------------------------------
