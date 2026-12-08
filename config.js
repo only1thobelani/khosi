@@ -8,11 +8,12 @@
    Khosi area runs as a demo that saves nothing.
    ========================================================== */
 window.KHOSI_CONFIG = {
-  supabaseUrl: "",          // e.g. "https://abcdefgh.supabase.co"
-  supabaseKey: "",          // the "publishable" key (starts sb_publishable_…)
+  supabaseUrl: "https://txfindrbsmrwfdkrlszr.supabase.co",
+  supabaseKey: "sb_publishable_rPNA3AVFpFzlZeKCHD8MCw_5OVVtyIa",   // publishable: safe in public code
 
   // Usernames for the Khosi area, mapped to the email of her Supabase login.
   // She types the username; Supabase checks the password.
+  // Any admin can also sign in by typing their full email instead.
   usernames: {
     khosi: ""               // e.g. "khosi@gmail.com"
   }

@@ -54,7 +54,8 @@ window.KhosiStore = (function () {
       return {
         live: true,
         SITE: Object.assign({}, SITE, s.site || {}),
-        GALLERY: gallery.length ? gallery.map(toPhoto) : GALLERY,   // placeholders until she uploads
+        GALLERY: gallery.length ? gallery.map(toPhoto) : GALLERY,   // stock photos until she uploads
+        STOCK_GALLERY: !gallery.length,
         BOOKINGS: calendar.map(toBooking),
         TRAVEL: travel.map(toTrip),
         RATES: s.rates && s.rates.length ? s.rates : RATES,

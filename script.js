@@ -19,7 +19,8 @@
   const { SITE, GALLERY, RATES, RATE_NOTES, TRAVEL, BOOKING_MODE } = DATA;
   let BOOKINGS = DATA.BOOKINGS;
   const instantMode = BOOKING_MODE === "instant";
-  if (DATA.live) $$("[data-draft]").forEach(el => el.remove());
+  // Draft notes disappear once the site is connected (the stock-photo note stays until she uploads)
+  if (DATA.live) $$("[data-draft]").forEach(el => { if (!(DATA.STOCK_GALLERY && el.matches(".gallery-note"))) el.remove(); });
 
   /* ---------- Basic text ---------- */
   $$("[data-name]").forEach(el => { el.textContent = SITE.name; });
