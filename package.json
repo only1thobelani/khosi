@@ -1,0 +1,9 @@
+{
+  "name": "khosi-site",
+  "private": true,
+  "type": "module",
+  "description": "Khosi's portfolio site. Static pages plus two booking functions in /api.",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

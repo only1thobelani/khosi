@@ -1,5 +1,5 @@
-/* Site behaviour — content lives in data.js */
-(function () {
+/* Site behaviour — content comes from Supabase (or data.js until it is connected) */
+(async function () {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -14,6 +14,13 @@
     intro.addEventListener("transitionend", () => intro.remove());
   }
 
+  /* ---------- Load content (the intro curtain covers the wait) ---------- */
+  const DATA = await KhosiStore.load();
+  const { SITE, GALLERY, RATES, RATE_NOTES, TRAVEL, BOOKING_MODE } = DATA;
+  let BOOKINGS = DATA.BOOKINGS;
+  const instantMode = BOOKING_MODE === "instant";
+  if (DATA.live) $$("[data-draft]").forEach(el => el.remove());
+
   /* ---------- Basic text ---------- */
   $$("[data-name]").forEach(el => { el.textContent = SITE.name; });
   $("[data-tagline]").textContent = SITE.tagline;
@@ -26,6 +33,16 @@
   emailLink.href = "mailto:" + SITE.email;
   $("[data-instagram]").href = SITE.instagram;
   $("[data-year]").textContent = new Date().getFullYear();
+
+  // WhatsApp click-to-chat (only when a number is set)
+  const waNumber = String(SITE.whatsapp || "").replace(/[^\d]/g, "");
+  if (waNumber) {
+    const waText = encodeURIComponent(`Hi ${SITE.name}, I'd like to enquire about a booking.`);
+    [$("[data-whatsapp]"), $("[data-whatsapp-footer]")].forEach(a => {
+      a.href = `https://wa.me/${waNumber}?text=${waText}`;
+      a.hidden = false;
+    });
+  }
   $("[data-stats]").innerHTML = SITE.stats
     .map(s => `<li><span>${esc(s.label)}</span><strong>${esc(s.value)}</strong></li>`).join("");
 
@@ -128,12 +145,14 @@
   const STATUS = {
     open:        { label: "Available",        short: "Open" },
     hold:        { label: "Provisional hold", short: "Hold" },
+    requested:   { label: "Pending request",  short: "Pending" },
     booked:      { label: "Booked",           short: "Booked" },
     unavailable: { label: "Unavailable",      short: "Away" }
   };
 
   const bookingFor = dateIso => BOOKINGS.find(b => dateIso >= b.start && dateIso <= (b.end || b.start));
-  const publicName = b => b.status === "unavailable" ? b.type
+  const publicName = b => b.status === "requested" ? "Someone has asked for this date"
+    : b.status === "unavailable" ? b.type
     : (b.showClient ? b.client : "Private client") + (b.type ? " · " + b.type : "");
   const prettyDate = (dateIso, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) => {
     const [y, m, d] = dateIso.split("-").map(Number);
@@ -233,9 +252,9 @@
     if (trip) body += `<p class="travel-note">In ${esc(trip.city)} · ${esc(tripDates(trip))}</p>`;
     if (status === "open") {
       body += `<p class="day-detail-text">This date is open for bookings.</p>
-               <a href="#book" class="btn btn-red" data-book-date="${dIso}">Request this date</a>`;
-    } else if (status === "hold") {
-      body += `<p class="day-detail-text">${esc(publicName(b))}. This date has a provisional hold. You can still request it as a second option.</p>
+               <a href="#book" class="btn btn-red" data-book-date="${dIso}">${instantMode ? "Book this date" : "Request this date"}</a>`;
+    } else if (status === "hold" || status === "requested") {
+      body += `<p class="day-detail-text">${esc(publicName(b))}. ${status === "hold" ? "This date has a provisional hold." : "It's waiting for confirmation."} You can still request it as a second option.</p>
                <a href="#book" class="btn btn-line" data-book-date="${dIso}">Request 2nd option</a>`;
     } else {
       body += `<p class="day-detail-text">${esc(publicName(b))}. Not available on this date.</p>`;
@@ -251,7 +270,7 @@
 
   function renderUpcoming() {
     const list = BOOKINGS
-      .filter(b => b.status !== "unavailable" && (b.end || b.start) >= todayIso)
+      .filter(b => (b.status === "booked" || b.status === "hold") && (b.end || b.start) >= todayIso)
       .sort((a, b) => a.start.localeCompare(b.start))
       .slice(0, 5);
     $("[data-upcoming]").innerHTML = list.length ? list.map(b => {
@@ -289,34 +308,70 @@
   const dateInput = $('[name="date"]');
   dateInput.min = todayIso;
 
+  // Wording depends on whether she approves requests or takes instant bookings
+  if (instantMode) {
+    $("[data-book-title]").textContent = "Book a date";
+    $("[data-book-sub]").textContent = "Pick an open date and it's yours. You'll get a confirmation by email straight away.";
+    $("[data-book-submit]").textContent = "Book this date";
+  }
+  const warn = $("[data-form-warning]");
+  const submitBtn = $("[data-book-submit]");
+
   function checkDate() {
     const b = dateInput.value && bookingFor(dateInput.value);
     const t = dateInput.value && tripFor(dateInput.value);
     const notes = [
       !b ? "" :
-      b.status === "hold" ? "Heads up: this date has a provisional hold. Your request will go in as a second option." :
-      "This date is already booked. Please choose another date or send it as a backup request.",
+      b.status === "hold" || b.status === "requested"
+        ? "Heads up: someone already has this date pending. Your request will go in as a second option."
+        : "This date is already taken. Please choose another open date.",
       t ? `${SITE.name} will be in ${t.city} on this date.` : ""
     ];
-    $("[data-form-warning]").textContent = notes.filter(Boolean).join(" ");
+    warn.classList.remove("ok");
+    warn.textContent = notes.filter(Boolean).join(" ");
   }
   dateInput.addEventListener("change", checkDate);
 
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(form));
+  function mailtoFallback(f) {
     const subject = `Booking request: ${f.type} on ${prettyDate(f.date, { day: "numeric", month: "long", year: "numeric" })}`;
     const body = [
-      `Name: ${f.name}`,
-      `Company: ${f.company || "-"}`,
-      `Email: ${f.email}`,
-      `Date: ${f.date}`,
-      `Type of work: ${f.type}`,
-      `Location: ${f.location || "-"}`,
-      "",
-      f.message || ""
+      `Name: ${f.name}`, `Company: ${f.company || "-"}`, `Email: ${f.email}`, `Phone: ${f.phone || "-"}`,
+      `Date: ${f.date}`, `Type of work: ${f.type}`, `Location: ${f.location || "-"}`, "", f.message || ""
     ].join("\n");
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    $("[data-form-warning]").textContent = `Your email app should open with this request. If it doesn't, email ${SITE.email} directly.`;
+    warn.textContent = `Your email app should open with this request. If it doesn't, email ${SITE.email} directly.`;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const b = bookingFor(f.date);
+    if (b && (b.status === "booked" || b.status === "unavailable")) { checkDate(); return; }
+    if (!KhosiStore.configured) return mailtoFallback(f);
+
+    const label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/book", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f)
+      });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(out.error || "Something went wrong. Please try again.");
+      const when = prettyDate(f.date, { day: "numeric", month: "long" });
+      warn.classList.add("ok");
+      warn.textContent = out.status === "booked"
+        ? `You're booked for ${when}. A confirmation is on its way to ${f.email}.`
+        : `Request sent for ${when}. ${SITE.name} will confirm by email${out.emailed === false ? "" : ` (a copy went to ${f.email})`}.`;
+      form.reset();
+      const fresh = await KhosiStore.loadCalendar().catch(() => null);
+      if (fresh) { BOOKINGS = fresh; renderCalendar(); renderUpcoming(); }
+    } catch (err) {
+      warn.classList.remove("ok");
+      warn.textContent = err.message;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    }
   });
 })();

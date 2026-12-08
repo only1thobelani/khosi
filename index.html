@@ -91,7 +91,7 @@
       <p class="eyebrow">Bookings</p>
       <h2>Availability</h2>
       <p class="section-sub">Pick an open date to send a booking request. Dates marked Booked are already confirmed with clients.</p>
-      <p class="draft-note">Draft preview: the bookings and travel dates shown are samples.</p>
+      <p class="draft-note" data-draft>Draft preview: the bookings and travel dates shown are samples.</p>
     </div>
 
     <details class="travel" id="travel" data-travel hidden>
@@ -119,7 +119,7 @@
         <div class="cal-grid" data-cal-grid></div>
         <div class="cal-legend">
           <span><i class="dot dot-open"></i>Available</span>
-          <span><i class="dot dot-hold"></i>Provisional hold</span>
+          <span><i class="dot dot-hold"></i>Hold / pending</span>
           <span><i class="dot dot-booked"></i>Booked</span>
           <span><i class="dot dot-off"></i>Unavailable</span>
           <span><i class="dot dot-travel"></i>In another city</span>
@@ -145,7 +145,7 @@
       <p class="eyebrow">Services</p>
       <h2>Rates</h2>
       <p class="section-sub">Guide rates in South African Rand. Every project is quoted individually.</p>
-      <p class="draft-note">Draft preview: rates are placeholders.</p>
+      <p class="draft-note" data-draft>Draft preview: rates are placeholders.</p>
     </div>
     <div class="rates" data-rates></div>
     <ul class="rate-notes" data-rate-notes></ul>
@@ -155,13 +155,18 @@
   <section class="section section-dark" id="book">
     <div class="section-head">
       <p class="eyebrow">Enquiries</p>
-      <h2>Request a booking</h2>
-      <p class="section-sub">Send the details and you'll get a reply with a confirmed quote.</p>
+      <h2 data-book-title>Request a booking</h2>
+      <p class="section-sub" data-book-sub>Send the details and you'll get a reply with a confirmed quote.</p>
+      <a class="whatsapp-btn" data-whatsapp target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>
+        <span>Prefer WhatsApp? Message directly</span>
+      </a>
     </div>
     <form class="book-form" data-book-form>
       <label>Your name<input name="name" required /></label>
       <label>Company / brand<input name="company" /></label>
       <label>Email<input name="email" type="email" required /></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" placeholder="Optional" /></label>
       <label>Date<input name="date" type="date" required /></label>
       <label>Type of work
         <select name="type">
@@ -172,9 +177,10 @@
         </select>
       </label>
       <label>Location<input name="location" placeholder="City / venue" /></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
       <label class="full">Project details<textarea name="message" rows="4" placeholder="Brief, hours, usage, budget…"></textarea></label>
       <p class="form-warning full" data-form-warning></p>
-      <button type="submit" class="btn btn-red full">Send request</button>
+      <button type="submit" class="btn btn-red full" data-book-submit>Send request</button>
     </form>
   </section>
 
@@ -182,7 +188,9 @@
     <span data-name>Khosi</span>
     <a data-email></a>
     <a data-instagram target="_blank" rel="noopener">Instagram</a>
+    <a data-whatsapp-footer target="_blank" rel="noopener" hidden>WhatsApp</a>
     <span>© <span data-year></span></span>
+    <a href="khosi/" class="owner-link">Khosi</a>
   </footer>
 
   <!-- MOBILE STICKY BOOK BUTTON -->
@@ -199,7 +207,9 @@
     <button class="lb-nav lb-next" data-lb-next aria-label="Next">›</button>
   </div>
 
+  <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="store.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

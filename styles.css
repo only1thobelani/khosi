@@ -590,3 +590,31 @@ h2::after {
   .hero-image, .scroll-cue::after, .pulse::after { animation: none; }
   .intro { display: none; }
 }
+
+/* ---------- Bookings: pending requests, WhatsApp, owner link ---------- */
+.day.requested { background: repeating-linear-gradient(135deg, var(--hold) 0 5px, #f2e4cb 5px 10px); border-color: var(--hold); }
+.form-warning.ok { color: #4f6b45; }
+.book-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.book-form button:disabled { opacity: .6; cursor: wait; }
+.whatsapp-btn {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem;
+  padding: .7rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font-size: .78rem; letter-spacing: .08em;
+  transition: border-color .3s, color .3s;
+}
+.whatsapp-btn[hidden] { display: none; }
+.whatsapp-btn svg { width: 18px; height: 18px; color: #2f9e5b; }
+.whatsapp-btn:hover { border-color: var(--accent); color: var(--accent); }
+.footer [hidden] { display: none; }
+.owner-link {
+  padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+  font-family: var(--serif); font-size: .85rem; letter-spacing: .2em; text-transform: none;
+}
+.owner-link:hover { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .whatsapp-btn { font-size: .66rem; margin-top: 1rem; }
+  .owner-link { font-size: .7rem; padding: .2rem .6rem; }
+}
+
+.footer { align-items: center; }
