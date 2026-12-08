@@ -2,37 +2,37 @@
    COLOURS — change these to restyle the whole site.
    ========================================================== */
 :root {
-  /* Ivory, cream and warm neutrals: mocha for accents, champagne gold for travel */
+  /* Cream and warm neutrals: mocha for accents, champagne gold for travel */
   --ink: #2b2321;          /* espresso */
-  --ink-soft: #7d716a;
-  --paper: #fbf7f0;        /* ivory */
-  --paper-2: #f4ece0;      /* cream */
-  --surface: #fffdf9;
-  --line: #e5d9c9;
-  --accent: #8c6d4f;       /* mocha: buttons, labels, lines */
-  --accent-dark: #6b5139;  /* mocha, hover */
-  --gold: #a57a38;         /* champagne gold: travel */
+  --ink-soft: #72655c;
+  --paper: #f6ecd9;        /* cream */
+  --paper-2: #efe2c8;      /* deeper cream */
+  --surface: #fbf5ea;      /* light cream: cards, calendar days */
+  --line: #e3d3b6;
+  --accent: #7f6146;       /* mocha: buttons, labels, lines */
+  --accent-dark: #634a34;  /* mocha, hover */
+  --gold: #8f6a2e;         /* champagne gold: travel */
   --hero-tint: #f3e2c4;    /* warm cream used over the main photo */
-  --hold: #e8d3ae;         /* champagne: provisional hold */
+  --hold: #e2c48f;         /* champagne: provisional hold */
   --booked-bg: #2b2321;
-  --booked-fg: #fbf7f0;
-  --stripe-a: #efe7dc;
-  --stripe-b: #e2d7c8;
-  --open-hover: #f8f0e4;
-  --nav-bg: rgba(251,247,240,.9);
+  --booked-fg: #f6ecd9;
+  --stripe-a: #ede2cc;
+  --stripe-b: #dccbad;
+  --open-hover: #fdf7ec;
+  --nav-bg: rgba(246,236,217,.92);
   --shadow: 59,44,34;      /* espresso, for soft shadows */
 
-  --intro-bg: radial-gradient(ellipse at center, #fffaf3, #efe3d3 75%);
+  --intro-bg: radial-gradient(ellipse at center, #fbf3e3, #ecdcbc 75%);
   --deep-bg:
     radial-gradient(ellipse at 85% 0%, rgba(165,122,56,.12), transparent 55%),
     radial-gradient(ellipse at 0% 100%, rgba(140,109,79,.14), transparent 60%),
-    #f3e9dc;
-  --deep-line: #d3c2b0;
+    #efe1c6;
+  --deep-line: #d2bd99;
   --feat-bg:
     radial-gradient(ellipse at 80% 0%, rgba(255,255,255,.7), transparent 60%),
-    linear-gradient(160deg, #f6ecdd, #ead9c1);
-  --feat-border: #dcc6a6;
-  --lb-bg: radial-gradient(ellipse at center, rgba(255,251,245,.97), rgba(239,227,211,.98));
+    linear-gradient(160deg, #f9efdc, #e9d4b0);
+  --feat-border: #d6bb8d;
+  --lb-bg: radial-gradient(ellipse at center, rgba(251,245,234,.97), rgba(236,222,194,.98));
   --ph-a: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 55%), linear-gradient(135deg, #ede1d1, #c9ae92 55%, #7d6450);
   --ph-b: radial-gradient(ellipse at 70% 25%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f2e9dc, #d6c3a8 60%, #9a8068);
   --ph-c: radial-gradient(ellipse at 40% 30%, rgba(255,248,236,.5), transparent 55%), linear-gradient(135deg, #e2cfb4, #b39472 55%, #5f4a3b);
@@ -592,7 +592,7 @@ h2::after {
 }
 
 /* ---------- Bookings: pending requests, WhatsApp, owner link ---------- */
-.day.requested { background: repeating-linear-gradient(135deg, var(--hold) 0 5px, #f2e4cb 5px 10px); border-color: var(--hold); }
+.day.requested { background: repeating-linear-gradient(135deg, var(--hold) 0 5px, var(--surface) 5px 10px); border-color: var(--hold); }
 .form-warning.ok { color: #4f6b45; }
 .book-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .book-form button:disabled { opacity: .6; cursor: wait; }
