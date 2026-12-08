@@ -1,12 +1,14 @@
 #!/bin/zsh
-# Publish the website to Netlify.
-# Copies only the site files into a clean "dist" folder, then deploys it live.
+# Publish the site: commit every change and push it to GitHub.
+# Vercel watches the GitHub repo and redeploys the live site on each push.
+#   ./push.sh "what changed"
 set -e
 cd "$(dirname "$0")"
-
-rm -rf dist
-mkdir dist
-cp index.html styles.css script.js data.js comp-card.html favicon.svg dist/
-[ -d images ] && cp -R images dist/
-
-netlify deploy --prod --dir dist --message "${1:-Site update}"
+git add -A
+if git diff --cached --quiet; then
+  echo "Nothing new to publish."
+else
+  git commit -q -m "${1:-Site update}"
+fi
+git push -q origin main
+echo "Pushed. Vercel will have the new version live in about a minute."
