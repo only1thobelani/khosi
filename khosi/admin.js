@@ -467,6 +467,9 @@
         <div class="fields">
           <input name="caption" value="${esc(g.caption)}" placeholder="Caption" />
           <input name="category" value="${esc(g.category)}" list="categories" placeholder="Category" />
+          <label class="pos">Position
+            <select data-pos>${S.gallery.map((_, k) => `<option value="${k}" ${k === i ? "selected" : ""}>${placeName(k)}</option>`).join("")}</select>
+          </label>
           <select name="shape">
             ${["tall", "square", "wide"].map(s => `<option value="${s}" ${g.shape === s ? "selected" : ""}>${s === "tall" ? "Tall tile" : s === "wide" ? "Wide tile" : "Square tile"}</option>`).join("")}
           </select>
@@ -474,13 +477,14 @@
         <div class="tools">
           <button class="icon-btn" data-move="-1" ${i === 0 ? "disabled" : ""} aria-label="Move earlier">←</button>
           <button class="icon-btn" data-move="1" ${i === S.gallery.length - 1 ? "disabled" : ""} aria-label="Move later">→</button>
+          <label class="btn btn-small btn-line upload">Replace<input type="file" accept="image/*" data-replace /></label>
           <button class="link danger" data-remove>Delete</button>
         </div>
       </div>`).join("") : `<p class="empty">No photos yet. Until you add some, the site shows placeholder tiles.</p>`;
 
     $$(".photo", box).forEach(card => {
       const g = S.gallery.find(x => x.id === card.dataset.id);
-      $$("input, select", card).forEach(el => el.addEventListener("change", async () => {
+      $$("input[name], select[name]", card).forEach(el => el.addEventListener("change", async () => {
         const patch = { [el.name]: el.value.trim() };
         try { await api.updatePhoto(g.id, patch); Object.assign(g, patch); toast("Saved"); if (el.name === "category") renderPhotos(); }
         catch (err) { toast(err.message, true); }
@@ -491,12 +495,67 @@
         renderPhotos();
         try { await api.saveOrder(S.gallery); } catch (err) { toast(err.message, true); }
       }));
+      $("[data-pos]", card).addEventListener("change", e => moveTo(g, Number(e.target.value)));
+      $("[data-replace]", card).addEventListener("change", e => {
+        const file = e.target.files[0]; e.target.value = "";
+        if (file) replacePhoto(g, file);
+      });
       $("[data-remove]", card).addEventListener("click", async () => {
         if (!confirm("Delete this photo from the gallery?")) return;
         try { await api.deletePhoto(g); S.gallery.splice(S.gallery.indexOf(g), 1); renderPhotos(); toast("Photo deleted"); }
         catch (err) { toast(err.message, true); }
       });
     });
+    renderUploadPos();
+  }
+
+  // 0 → "Main photo", 1 → "2nd", 2 → "3rd", 10 → "11th"
+  const placeName = k => {
+    if (k === 0) return "Main photo";
+    const n = k + 1, end = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+    return n + end;
+  };
+
+  async function moveTo(g, to) {
+    const from = S.gallery.indexOf(g);
+    if (from === to) return;
+    S.gallery.splice(from, 1);
+    S.gallery.splice(to, 0, g);
+    renderPhotos();
+    try { await api.saveOrder(S.gallery); toast(to === 0 ? "Now the main photo" : `Moved to ${placeName(to)}`); }
+    catch (err) { toast(err.message, true); }
+  }
+
+  // Where new uploads go: at the end (default), or before a chosen spot.
+  const modeSel = $("[data-upload-mode]"), posSel = $("[data-upload-pos]");
+  function renderUploadPos() {
+    const keep = posSel.value, n = S.gallery.length;
+    posSel.innerHTML = `<option value="end">At the end</option>` +
+      Array.from({ length: n }, (_, k) => `<option value="${k}">${k === 0 ? "As the main photo" : `As the ${placeName(k)} photo`}</option>`).join("");
+    posSel.value = [...posSel.options].some(o => o.value === keep) ? keep : "end";
+    $("[data-upload-where]").hidden = modeSel.value === "replace-all" || n === 0;
+  }
+  modeSel.addEventListener("change", renderUploadPos);
+
+  const shapeOf = (w, h) => h / w > 1.15 ? "tall" : w / h > 1.3 ? "wide" : "square";
+
+  // Swap one photo for a new one, keeping its spot, caption and category.
+  async function replacePhoto(g, file) {
+    if (uploading) return;
+    uploading = true;
+    const msg = $("[data-upload-msg]");
+    msg.textContent = "Replacing photo…";
+    try {
+      const { blob, w, h } = await shrink(file);
+      const row = await api.uploadPhoto(blob, { caption: g.caption || "", category: g.category || "Editorial", shape: shapeOf(w, h), sort: g.sort ?? S.gallery.indexOf(g) });
+      S.gallery[S.gallery.indexOf(g)] = row;
+      renderPhotos();
+      await api.deletePhoto(g); // only once the new one is safely saved
+      await api.saveOrder(S.gallery);
+      toast("Photo replaced");
+    } catch (err) { toast(err.message, true); }
+    msg.textContent = "";
+    uploading = false;
   }
 
   // Shrink photos before upload: max 2000px on the long side, JPEG.
@@ -523,21 +582,35 @@
     const files = [...e.target.files];
     e.target.value = "";
     if (uploading || !files.length) return;
+    const replaceAll = modeSel.value === "replace-all" && S.gallery.length > 0;
+    if (replaceAll && !confirm(`Replace all ${S.gallery.length} photos with the ${files.length} new one${files.length > 1 ? "s" : ""}? The old photos will be deleted.`)) return;
     uploading = true;
     const msg = $("[data-upload-msg]");
+    const old = replaceAll ? S.gallery.slice() : [];
+    let at = replaceAll || posSel.value === "end" ? null : Number(posSel.value);
     let done = 0;
     for (const file of files) {
       msg.textContent = `Uploading ${done + 1} of ${files.length}…`;
       try {
         const { blob, w, h } = await shrink(file);
-        const shape = h / w > 1.15 ? "tall" : w / h > 1.3 ? "wide" : "square";
-        const row = await api.uploadPhoto(blob, { caption: "", category: "Editorial", shape, sort: S.gallery.length });
-        S.gallery.push(row);
+        const row = await api.uploadPhoto(blob, { caption: "", category: "Editorial", shape: shapeOf(w, h), sort: S.gallery.length });
+        if (at === null) S.gallery.push(row); else S.gallery.splice(at++, 0, row); // keeps the files in the order picked
         done++;
         renderPhotos();
       } catch (err) { toast(err.message, true); }
     }
-    msg.textContent = done ? `${done} photo${done > 1 ? "s" : ""} added. Add a caption and category to each.` : "";
+    try {
+      if (replaceAll && done) {
+        msg.textContent = "Removing the old photos…";
+        for (const g of old) { await api.deletePhoto(g); S.gallery.splice(S.gallery.indexOf(g), 1); }
+        modeSel.value = "add"; // back to the safe choice
+      }
+      posSel.value = "end";   // so the next batch doesn't take the main spot by surprise
+      if (done) await api.saveOrder(S.gallery);
+    } catch (err) { toast(err.message, true); }
+    renderPhotos();
+    msg.textContent = !done ? "" : replaceAll ? `Gallery replaced with ${done} new photo${done > 1 ? "s" : ""}. Add a caption and category to each.`
+      : `${done} photo${done > 1 ? "s" : ""} added. Add a caption and category to each.`;
     uploading = false;
   });
 

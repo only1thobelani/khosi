@@ -105,7 +105,18 @@
         <h2>Gallery</h2>
         <label class="btn btn-small upload">+ Add photos<input type="file" accept="image/*" multiple data-upload /></label>
       </div>
-      <p class="hint">The first photo is also the big photo at the top of the site. Use the arrows to change the order. Photos are resized automatically.</p>
+      <p class="hint">The main photo is also the big photo at the top of the site. Change a photo's spot with its Position box or the arrows. Photos are resized automatically.</p>
+      <div class="upload-opts card">
+        <label>When I add photos
+          <select data-upload-mode>
+            <option value="add" selected>Add them to the gallery</option>
+            <option value="replace-all">Replace all my photos</option>
+          </select>
+        </label>
+        <label data-upload-where>Put new photos
+          <select data-upload-pos></select>
+        </label>
+      </div>
       <p class="progress-text" data-upload-msg></p>
       <div class="photos" data-photos></div>
       <datalist id="categories"></datalist>

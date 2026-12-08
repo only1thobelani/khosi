@@ -120,6 +120,14 @@ label.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); 
 .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
 .icon-btn:disabled { opacity: .35; cursor: default; }
 .photo .tools .link { margin-left: auto; }
+.photo { min-width: 0; }
+.photo .tools { flex-wrap: wrap; }
+.photo .tools .upload { font-size: .75rem; padding: .45rem .6rem; letter-spacing: .08em; }
+.photo .fields .pos { display: grid; gap: .3rem; text-align: left; font-size: .7rem; color: var(--ink-soft); }
+.photo .fields .pos select { flex: 1; }
+.upload-opts { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; margin-bottom: 1.2rem; }
+.upload-opts label { flex: 1 1 14rem; display: grid; gap: .35rem; font-size: .85rem; color: var(--ink-soft); }
+.upload-opts label[hidden] { display: none; }
 
 /* Profile */
 .stat-row, .rate-card { display: grid; gap: .7rem; }
@@ -140,7 +148,7 @@ label.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); 
   .entry .when { grid-column: 1 / -1; font-size: 1.05rem; margin-bottom: -.5rem; }
   .request dl { grid-template-columns: 1fr; gap: .1rem; }
   .request dd { margin-bottom: .5rem; }
-  .photos { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
   .photo .fields { padding: .55rem; }
   .photo .tools { padding: 0 .55rem .55rem; gap: .3rem; }
   .icon-btn { width: 2rem; height: 2rem; }
