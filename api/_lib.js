@@ -25,7 +25,11 @@ export async function db(path, { method = "GET", body, prefer } = {}) {
     },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
-  if (!r.ok) throw new Error(`Database ${method} ${path.split("?")[0]} failed: ${r.status} ${await r.text()}`);
+  if (!r.ok) {
+    const e = new Error(`Database ${method} ${path.split("?")[0]} failed: ${r.status} ${await r.text()}`);
+    e.ref = `${method.toLowerCase()}-${path.split("?")[0]}-${r.status}`; // safe to show: no keys or data
+    throw e;
+  }
   return r.status === 204 ? null : r.json();
 }
 

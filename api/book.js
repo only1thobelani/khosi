@@ -87,6 +87,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true, id: row.id, status, emailed });
   } catch (e) {
     console.error(e);
-    return res.status(500).json({ error: "Something went wrong saving your booking. Please try again or send an email." });
+    return res.status(500).json({ error: "Something went wrong saving your booking. Please try again or send an email.", ref: e.ref || "server" });
   }
 }
