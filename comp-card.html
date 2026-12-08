@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khosi — Comp card</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    /* A4 landscape comp card. Filled in automatically from data.js. */
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Jost", Arial, sans-serif; font-weight: 300;
+      background: #2a1418; color: #141210;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .toolbar {
+      display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;
+      padding: 1rem; color: #f2ebe5; font-size: .85rem; text-align: center;
+    }
+    .toolbar button {
+      font: 400 .72rem "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase;
+      background: #b3122e; color: #fff; border: none; padding: .9rem 1.6rem; cursor: pointer;
+    }
+    .back { color: #f2ebe5; text-decoration: none; letter-spacing: .1em; }
+    .sheet-wrap { overflow-x: auto; padding: 0 1rem 2rem; }
+    .card {
+      width: 297mm; height: 210mm; margin: 0 auto;
+      background: #f7f3ee;
+      display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    }
+    .photo { background-size: cover; background-position: center; }
+    .ph {
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255,120,130,.35), transparent 55%),
+        linear-gradient(135deg, #b8545e, #6e1423 55%, #1c0609);
+    }
+    .ph.alt { background: radial-gradient(ellipse at 60% 30%, rgba(255,140,150,.3), transparent 55%), linear-gradient(135deg, #3a1a1e, #1a0d0f 60%, #0b0607); }
+    .right { padding: 14mm 14mm 12mm; display: flex; flex-direction: column; }
+    .eyebrow { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: #b3122e; }
+    h1 { font: 400 58pt/1 "Cormorant Garamond", serif; letter-spacing: .04em; margin: 3mm 0 1mm; }
+    h1::first-letter { color: #b3122e; }
+    .loc { font: italic 14pt "Cormorant Garamond", serif; color: #5c5650; }
+    .rule { width: 18mm; height: .6mm; background: #b3122e; margin: 6mm 0; }
+    .stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
+    .stats span { display: block; font-size: 7pt; letter-spacing: .22em; text-transform: uppercase; color: #5c5650; }
+    .stats strong { font: 500 15pt "Cormorant Garamond", serif; }
+    .thumbs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 8mm 0 6mm; }
+    .contact { display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; border-top: .3mm solid #d9d0c5; padding-top: 4mm; }
+    @media print {
+      body { background: none; }
+      .toolbar { display: none; }
+      .back { color: #f2ebe5; text-decoration: none; letter-spacing: .1em; }
+    .sheet-wrap { padding: 0; overflow: visible; }
+      .card { box-shadow: none; zoom: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="back">← Back to site</a>
+    <span data-hint>To download: click the button, then choose <strong>Save as PDF</strong> in the print window.</span>
+    <button data-print>Save as PDF</button>
+  </div>
+  <div class="sheet-wrap">
+    <div class="card">
+      <div class="photo" data-main></div>
+      <div class="right">
+        <p class="eyebrow" data-tagline></p>
+        <h1 data-name></h1>
+        <p class="loc" data-location></p>
+        <div class="rule"></div>
+        <ul class="stats" data-stats></ul>
+        <div class="thumbs" data-thumbs></div>
+        <div class="contact"><span data-email></span><span data-web></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const $ = s => document.querySelector(s);
+    const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const photos = GALLERY.filter(g => g.src);
+    const fill = (el, src, alt) => src ? (el.style.backgroundImage = `url("${src}")`) : el.classList.add("ph", ...(alt ? ["alt"] : []));
+
+    document.title = SITE.name + " — Comp card";
+
+    // Inside a preview frame (e.g. a claude.ai share link) printing is blocked.
+    const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+    if (framed) {
+      $("[data-print]").remove();
+      $("[data-hint]").textContent = "PDF download will work once the site has its own web address.";
+    } else {
+      $("[data-print]").addEventListener("click", () => window.print());
+    }
+    $("[data-name]").textContent = SITE.name;
+    $("[data-tagline]").textContent = SITE.tagline;
+    $("[data-location]").textContent = SITE.location;
+    $("[data-email]").textContent = SITE.email;
+    $("[data-web]").textContent = location.host || "";
+    $("[data-stats]").innerHTML = SITE.stats.map(s => `<li><span>${esc(s.label)}</span><strong>${esc(s.value)}</strong></li>`).join("");
+
+    // Main photo = first gallery photo; the next four fill the thumbnails.
+    fill($("[data-main]"), photos[0] && photos[0].src);
+    $("[data-thumbs]").innerHTML = [1, 2, 3, 4].map(() => `<div class="photo"></div>`).join("");
+    // Shrink the on-screen preview to fit small screens (the PDF stays full A4 size).
+    const card = $(".card");
+    const fit = () => { card.style.zoom = ""; card.style.zoom = Math.min(1, (window.innerWidth - 32) / card.offsetWidth); };
+    window.addEventListener("resize", fit); fit();
+
+    document.querySelectorAll("[data-thumbs] .photo").forEach((el, i) => fill(el, photos[i + 1] && photos[i + 1].src, i % 2 === 0));
+  </script>
+</body>
+</html>

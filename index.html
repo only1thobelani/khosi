@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Khosi — Model</title>
+  <meta name="claude:search" content="A model portfolio website with a full-screen hero, a filterable black and white photo gallery, a booking availability calendar showing open, held and booked dates, and a rates section. Styled like a fashion editorial in cream, oxblood and lipstick red, with a dark mode." />
+  <meta name="description" content="Portfolio, availability and rates for Khosi, model based in Johannesburg." />
+  <meta name="theme-color" content="#0f0a0b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script>
+    /* Runs before the page paints: apply the saved theme, and skip the intro
+       only for visitors who prefer less motion. */
+    (function () {
+      var r = document.documentElement;
+      try {
+        if (localStorage.getItem("theme") === "dark") r.dataset.theme = "dark";
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("no-intro");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- INTRO CURTAIN -->
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro-name"><span>K</span><span>H</span><span>O</span><span>S</span><span>I</span></div>
+    <i class="intro-line"></i>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="progress" data-progress></div>
+
+  <!-- NAV -->
+  <header class="nav on-hero">
+    <a href="#top" class="logo">KHOSI</a>
+    <nav>
+      <a href="#gallery">Gallery</a>
+      <a href="#availability">Availability</a>
+      <a href="#rates">Rates</a>
+      <a href="#book" class="nav-cta">Book</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch light or dark mode"></button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-image placeholder"></div>
+    <div class="hero-text">
+      <p class="eyebrow" data-tagline></p>
+      <h1 data-name>Khosi</h1>
+      <p class="hero-location" data-location></p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-red">View portfolio</a>
+        <a href="#availability" class="btn btn-ghost">Check availability</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-cue">Scroll</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p class="about-bio" data-bio></p>
+    <div class="about-side">
+      <ul class="stats" data-stats></ul>
+      <a href="comp-card.html" class="btn btn-line comp-btn">Download comp card</a>
+    </div>
+  </section>
+
+  <!-- MOOD LINE -->
+  <section class="quote">
+    <blockquote data-quote></blockquote>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="section-head">
+      <p class="eyebrow">Portfolio</p>
+      <h2>Gallery</h2>
+    </div>
+    <div class="filters" data-filters role="tablist" aria-label="Filter gallery"></div>
+    <div class="gallery" data-gallery></div>
+  </section>
+
+  <!-- AVAILABILITY -->
+  <section class="section section-tint" id="availability">
+    <div class="section-head">
+      <p class="eyebrow">Bookings</p>
+      <h2>Availability</h2>
+      <p class="section-sub">Pick an open date to send a booking request. Dates marked Booked are already confirmed with clients.</p>
+      <p class="draft-note">Draft preview: the bookings shown are samples.</p>
+    </div>
+
+    <div class="cal-wrap">
+      <div class="calendar">
+        <div class="cal-header">
+          <button class="cal-nav" data-prev aria-label="Previous month">‹</button>
+          <h3 data-month-label></h3>
+          <button class="cal-nav" data-next aria-label="Next month">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid" data-cal-grid></div>
+        <div class="cal-legend">
+          <span><i class="dot dot-open"></i>Available</span>
+          <span><i class="dot dot-hold"></i>Provisional hold</span>
+          <span><i class="dot dot-booked"></i>Booked</span>
+          <span><i class="dot dot-off"></i>Unavailable</span>
+        </div>
+      </div>
+
+      <aside class="cal-side">
+        <div class="day-detail" data-day-detail>
+          <p class="eyebrow">Selected date</p>
+          <p class="day-detail-text">Tap a date to see its status.</p>
+        </div>
+        <div class="upcoming">
+          <p class="eyebrow">Upcoming bookings</p>
+          <ul data-upcoming></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RATES -->
+  <section class="section" id="rates">
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2>Rates</h2>
+      <p class="section-sub">Guide rates in South African Rand. Every project is quoted individually.</p>
+      <p class="draft-note">Draft preview: rates are placeholders.</p>
+    </div>
+    <div class="rates" data-rates></div>
+    <ul class="rate-notes" data-rate-notes></ul>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="section section-dark" id="book">
+    <div class="section-head">
+      <p class="eyebrow">Enquiries</p>
+      <h2>Request a booking</h2>
+      <p class="section-sub">Send the details and you'll get a reply with a confirmed quote.</p>
+    </div>
+    <form class="book-form" data-book-form>
+      <label>Your name<input name="name" required /></label>
+      <label>Company / brand<input name="company" /></label>
+      <label>Email<input name="email" type="email" required /></label>
+      <label>Date<input name="date" type="date" required /></label>
+      <label>Type of work
+        <select name="type">
+          <option>Runway</option>
+          <option>Editorial & Campaign</option>
+          <option>Commercial & Brand</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Location<input name="location" placeholder="City / venue" /></label>
+      <label class="full">Project details<textarea name="message" rows="4" placeholder="Brief, hours, usage, budget…"></textarea></label>
+      <p class="form-warning full" data-form-warning></p>
+      <button type="submit" class="btn btn-red full">Send request</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <span data-name>Khosi</span>
+    <a data-email></a>
+    <a data-instagram target="_blank" rel="noopener">Instagram</a>
+    <span>© <span data-year></span></span>
+  </footer>
+
+  <!-- MOBILE STICKY BOOK BUTTON -->
+  <a href="#book" class="sticky-book" data-sticky-book>Book Khosi</a>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lb-close" data-lb-close aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" data-lb-prev aria-label="Previous">‹</button>
+    <figure>
+      <div class="lb-media" data-lb-media></div>
+      <figcaption data-lb-caption></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" data-lb-next aria-label="Next">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

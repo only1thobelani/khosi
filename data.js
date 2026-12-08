@@ -1,0 +1,93 @@
+/* ==========================================================
+   SITE DATA — edit this file to update the website.
+   No coding needed: just change the text between the quotes.
+   ========================================================== */
+
+const SITE = {
+  name: "Khosi",
+  tagline: "Model · Runway · Editorial · Commercial",
+  location: "Johannesburg, South Africa",
+  email: "bookings@example.com",      // <-- replace with her real booking email
+  instagram: "https://instagram.com/", // <-- replace with her Instagram link
+  quote: "Presence is the quiet thing you can't look away from.",
+  bio: "Khosi is a Johannesburg-based model working across runway, editorial and commercial campaigns. Known for her poise on the catwalk and her range in front of the camera, she brings calm professionalism and quiet presence to every set.",
+  stats: [
+    { label: "Height", value: "178 cm" },
+    { label: "Bust",   value: "82 cm" },
+    { label: "Waist",  value: "61 cm" },
+    { label: "Hips",   value: "89 cm" },
+    { label: "Shoe",   value: "UK 6" },
+    { label: "Eyes",   value: "Brown" }
+  ]
+};
+
+/* ----------------------------------------------------------
+   GALLERY
+   Put photos in the /images folder and list them here.
+   "shape" controls the tile: "tall", "wide" or "square".
+   "category" creates the filter tabs above the gallery.
+   Leave src empty ("") to show a placeholder tile.
+   ---------------------------------------------------------- */
+const GALLERY = [
+  { src: "", caption: "Runway — SA Fashion Week",     shape: "tall",   category: "Runway"     },
+  { src: "", caption: "Editorial — Studio portrait",  shape: "square", category: "Editorial"  },
+  { src: "", caption: "Campaign — Summer collection", shape: "wide",  category: "Commercial" },
+  { src: "", caption: "Beauty — Close-up",           shape: "square", category: "Beauty"     },
+  { src: "", caption: "Editorial — Golden hour",     shape: "tall",   category: "Editorial"  },
+  { src: "", caption: "Commercial — Lifestyle",      shape: "square", category: "Commercial" },
+  { src: "", caption: "Runway — Couture show",       shape: "tall",   category: "Runway"     },
+  { src: "", caption: "Polaroids — Natural",         shape: "wide",   category: "Beauty"     }
+];
+
+/* ----------------------------------------------------------
+   BOOKINGS / AVAILABILITY
+   Every day NOT listed here shows as "Available".
+   status:
+     "booked"      – confirmed job (shows as unavailable)
+     "hold"        – provisional / option hold
+     "unavailable" – personal time, travel, etc.
+   showClient: true shows the company name publicly,
+               false shows only "Booked".
+   Dates are YYYY-MM-DD. "end" is optional for one-day jobs.
+   ---------------------------------------------------------- */
+const BOOKINGS = [
+  { start: "2026-12-09",                    status: "booked", client: "Lumière Beauty",   type: "Campaign shoot",   showClient: true  },
+  { start: "2026-12-12", end: "2026-12-13", status: "booked", client: "Private client",   type: "Fashion show",     showClient: false },
+  { start: "2026-12-17",                    status: "hold",   client: "Maison Noir",      type: "Lookbook",         showClient: true  },
+  { start: "2026-12-24", end: "2026-12-27", status: "unavailable", type: "Holiday" },
+  { start: "2027-01-08", end: "2027-01-10", status: "booked", client: "Cape Town Fashion Week", type: "Runway",     showClient: true  },
+  { start: "2027-01-15",                    status: "hold",   client: "Private client",   type: "Editorial",        showClient: false },
+  { start: "2027-01-22",                    status: "booked", client: "Vela Swimwear",    type: "Catalogue shoot",  showClient: true  }
+];
+
+/* ----------------------------------------------------------
+   RATES  (placeholder figures — set her real rates)
+   ---------------------------------------------------------- */
+const RATES = [
+  {
+    title: "Runway",
+    price: "R 4,500",
+    unit: "per show",
+    features: ["Fittings included (up to 2 hrs)", "Hair & make-up call time", "Single show or presentation"]
+  },
+  {
+    title: "Editorial & Campaign",
+    price: "R 9,000",
+    unit: "full day (8 hrs)",
+    featured: true,
+    features: ["Half day available — R 5,500", "Studio or location", "Usage rights quoted separately"]
+  },
+  {
+    title: "Commercial & Brand",
+    price: "R 1,500",
+    unit: "per hour (min. 2 hrs)",
+    features: ["Product, catalogue & e-commerce", "Social content shoots", "Event & brand appearances"]
+  }
+];
+
+const RATE_NOTES = [
+  "Travel outside Gauteng is billed at cost, plus accommodation where required.",
+  "Bookings are confirmed with a 50% deposit; the balance is due on the day.",
+  "Cancellations within 48 hours are charged at 50% of the agreed fee.",
+  "Image usage and buy-out terms are agreed per project."
+];
