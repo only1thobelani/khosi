@@ -358,6 +358,7 @@
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f)
       });
       const out = await r.json().catch(() => ({}));
+      if (r.status === 503 || r.status === 404) return mailtoFallback(f); // online booking not switched on yet
       if (!r.ok) throw new Error(out.error || "Something went wrong. Please try again.");
       const when = prettyDate(f.date, { day: "numeric", month: "long" });
       warn.classList.add("ok");
