@@ -11,15 +11,19 @@ window.KhosiStore = (function () {
     if (cfg.supabaseKey.startsWith("eyJ")) h.Authorization = "Bearer " + cfg.supabaseKey;
     return h;
   };
-  const get = async path => {
-    // Give up after 8 seconds rather than leaving the page waiting on a bad connection
+  // Give up after 8 seconds rather than leaving the page waiting on a bad connection
+  const getJson = async (url, opts = {}) => {
     const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const r = await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, { headers: headers(), signal: ctrl.signal });
-      if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      const r = await fetch(url, { ...opts, signal: ctrl.signal });
+      if (!r.ok) throw new Error(`${url}: ${r.status}`);
       return r.json();
     } finally { clearTimeout(timer); }
   };
+  // Straight from Supabase (backup route, and what runs on this computer where /api doesn't exist)
+  const get = path => getJson(`${cfg.supabaseUrl}/rest/v1/${path}`, { headers: headers() });
+  // Through Vercel: phones only need to reach this site's own address
+  const viaSite = (query = "") => getJson(`/api/content${query}`);
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   const monthStart = () => {
@@ -55,21 +59,20 @@ window.KhosiStore = (function () {
     };
   }
 
+  // Try the site's own address first, then Supabase directly, then once more after a pause.
   async function load() {
     if (!configured) return sample();
-    try { return await loadLive(); }
-    catch (e) {
-      console.warn("Couldn't reach Supabase, trying once more.", e);
-      await wait(1200);
-      try { return await loadLive(); }
-      catch (e2) {
-        console.warn("Still couldn't reach Supabase; showing the page without dates or trips.", e2);
-        return offline();
-      }
+    const attempts = [fromSite, fromSupabase, async () => { await wait(1200); return fromSite(); }];
+    for (const attempt of attempts) {
+      try { return shape(await attempt()); }
+      catch (e) { console.warn("Content didn't load this way, trying the next.", e); }
     }
+    console.warn("Couldn't load content; showing the page without dates or trips.");
+    return offline();
   }
 
-  async function loadLive() {
+  const fromSite = () => viaSite();
+  async function fromSupabase() {
     const from = monthStart();
     const [settings, gallery, calendar, travel] = await Promise.all([
       get("settings?select=data&id=eq.1"),
@@ -77,6 +80,11 @@ window.KhosiStore = (function () {
       get(`public_calendar?select=*&end_date=gte.${from}&order=start_date.asc`),
       get(`travel?select=*&end_date=gte.${from}&order=start_date.asc`)
     ]);
+    return { settings, gallery, calendar, travel };
+  }
+
+  // Database rows → what the page uses
+  function shape({ settings, gallery, calendar, travel }) {
     const s = (settings[0] && settings[0].data) || {};
     return {
       live: true,
@@ -94,7 +102,8 @@ window.KhosiStore = (function () {
   // Just the calendar, for refreshing after someone books.
   async function loadCalendar() {
     if (!configured) return null;
-    const rows = await get(`public_calendar?select=*&end_date=gte.${monthStart()}&order=start_date.asc`);
+    const rows = await viaSite("?only=calendar").then(r => r.calendar)
+      .catch(() => get(`public_calendar?select=*&end_date=gte.${monthStart()}&order=start_date.asc`));
     return rows.map(toBooking);
   }
 
