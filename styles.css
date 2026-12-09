@@ -337,6 +337,35 @@ h2::after {
 .dot-off { background: repeating-linear-gradient(135deg, var(--stripe-a) 0 3px, var(--line) 3px 6px); }
 .dot-travel { background: linear-gradient(var(--gold) 0 30%, var(--surface) 30%); }
 .travel-note { margin-top: .8rem; color: var(--gold); font-size: .82rem; letter-spacing: .06em; }
+/* ---------- Blush hero: a photo whose studio backdrop was recoloured to the brand blush ----------
+   The hero colour matches the photo's edges, so the photo melts into it. Text turns dark. */
+.hero-blush .hero { background: linear-gradient(to bottom, #e8c4bc, #efd0c8 45%, #f3d7d1); color: var(--ink); }
+.hero-blush .hero-image {
+  /* A box the photo's own shape (2:3), pinned right, so its edges can fade into the blush */
+  inset: 0 6% 0 auto; aspect-ratio: 2 / 3;
+  background-size: cover; background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24%, #000 84%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 24%, #000 84%, transparent);
+}
+.hero-blush .hero::after { background: none; }
+.hero-blush .hero .eyebrow { color: var(--accent); }
+.hero-blush .hero h1 { text-shadow: none; }
+.hero-blush .hero-location { color: var(--ink-soft); }
+.hero-blush .hero .btn-ghost { border-color: var(--accent); color: var(--ink); }
+.hero-blush .hero .btn-ghost:hover { background: var(--accent); color: #fff; }
+.hero-blush .scroll-cue { color: var(--ink-soft); }
+.hero-blush .scroll-cue::after { background: var(--accent); }
+.hero-blush .hero-alert { color: var(--ink); border-color: rgba(122,86,77,.45); background: rgba(252,242,239,.5); }
+.hero-blush .hero-alert:hover { background: rgba(252,242,239,.8); border-color: var(--accent); }
+.hero-blush .pulse, .hero-blush .pulse::after { background: var(--gold); }
+.hero-blush .nav.on-hero { color: var(--ink); }
+.hero-blush .nav.on-hero .logo::first-letter, .hero-blush .nav.on-hero nav a:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  /* Phones are portrait like the photo: let it fill the screen, with a blush fade behind the text */
+  .hero-blush .hero-image { inset: 0; aspect-ratio: auto; background-position: 62% top; -webkit-mask-image: none; mask-image: none; }
+  .hero-blush .hero::after { background: linear-gradient(to top, rgba(243,215,209,.96) 0%, rgba(243,215,209,.75) 30%, transparent 55%); }
+}
+
 .travel-note::before { content: "\25C6"; margin-right: .5rem; font-size: .6rem; vertical-align: 1px; }
 
 /* ---------- Travel: hero alert ---------- */

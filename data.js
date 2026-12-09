@@ -31,6 +31,10 @@ const SITE = {
 // STOCK PLACEHOLDERS: free Unsplash photos (unsplash.com/license) so the
 // design can be shown. They are NOT Khosi. Replace with her own photos
 // (or upload hers in the Khosi area once Supabase is connected).
+/* Sample main photo, shown at the top until she uploads her own.
+   Photo by Margo Evardson on Unsplash (free licence), studio backdrop recoloured to the brand blush. */
+const HERO = { src: "images/hero.jpg", blush: true };
+
 const GALLERY = [
   { src: "https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=1400&q=80&auto=format&fit=crop",
     caption: "Editorial — Profile in tan", shape: "wide", category: "Editorial" },

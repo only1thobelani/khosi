@@ -47,12 +47,14 @@
   $("[data-stats]").innerHTML = SITE.stats
     .map(s => `<li><span>${esc(s.label)}</span><strong>${esc(s.value)}</strong></li>`).join("");
 
-  // Hero uses the first gallery photo if there is one
-  const heroPhoto = GALLERY.find(g => g.src);
+  // Hero: her main gallery photo once she's uploaded one; until then the blush sample photo
+  const usingSamples = !DATA.live || DATA.STOCK_GALLERY;
+  const heroPhoto = usingSamples && typeof HERO !== "undefined" ? HERO : GALLERY.find(g => g.src);
   if (heroPhoto) {
     const hero = $(".hero-image");
     hero.classList.remove("placeholder");
     hero.style.backgroundImage = `url("${heroPhoto.src}")`;
+    document.body.classList.toggle("hero-blush", !!heroPhoto.blush);
   }
 
   /* ---------- Scroll: progress line, nav style, sticky Book button ---------- */
