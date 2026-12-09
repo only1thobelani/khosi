@@ -368,6 +368,10 @@ h2::after {
 
 .travel-note::before { content: "\25C6"; margin-right: .5rem; font-size: .6rem; vertical-align: 1px; }
 
+/* ---------- Calendar couldn't load ---------- */
+.cal-offline { margin-bottom: 1.5rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); color: var(--ink-soft); font-size: .9rem; }
+.cal-offline button { margin-left: .4rem; background: none; border: 0; border-bottom: 1px solid var(--accent); color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+
 /* ---------- Travel: hero alert ---------- */
 .hero-alert {
   display: inline-flex; align-items: center; gap: .65rem;

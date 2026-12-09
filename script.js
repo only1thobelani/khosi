@@ -237,7 +237,7 @@
       if (dIso === selected) cls.push("selected");
       html += `<button class="${cls.join(" ")}" data-date="${dIso}" ${past ? "disabled" : ""}
                  aria-label="${prettyDate(dIso)}: ${STATUS[status].label}${trip ? ", in " + esc(trip.city) : ""}">
-                 <span>${d}</span>${past ? "" : `<small>${STATUS[status].short}</small>`}
+                 <span>${d}</span>${past || DATA.offline ? "" : `<small>${STATUS[status].short}</small>`}
                </button>`;
     }
     $("[data-cal-grid]").innerHTML = html;
@@ -249,6 +249,13 @@
     renderCalendar();
     const b = bookingFor(dIso);
     const status = b ? b.status : "open";
+    if (DATA.offline) {
+      $("[data-day-detail]").innerHTML = `<p class="eyebrow">Selected date</p><h4>${prettyDate(dIso)}</h4>
+        <p class="day-detail-text">The latest dates didn't load, so this date can't be checked right now. You can still send a request and ${esc(SITE.name)} will confirm.</p>
+        <a href="#book" class="btn btn-line" data-book-date="${dIso}">Request this date</a>`;
+      $("[data-book-date]").addEventListener("click", () => { $('[name="date"]').value = dIso; });
+      return;
+    }
     let body = `<p class="eyebrow">Selected date</p><h4>${prettyDate(dIso)}</h4>
                 <span class="status-pill">${STATUS[status].label}</span>`;
     const trip = tripFor(dIso);
@@ -281,11 +288,21 @@
         (b.end ? "–" + prettyDate(b.end, { day: "numeric" }) : "");
       return `<li><span class="when">${when}</span>
               <span class="what">${esc(b.showClient ? b.client : "Private client")}<em>${esc(b.type || "")} · ${STATUS[b.status].label}</em></span></li>`;
-    }).join("") : `<li><span class="what">No upcoming bookings. All dates are open.</span></li>`;
+    }).join("") : DATA.offline ? `<li><span class="what">The latest bookings didn't load.</span></li>`
+                : `<li><span class="what">No upcoming bookings. All dates are open.</span></li>`;
   }
 
   $("[data-prev]").addEventListener("click", () => { if (--viewM < 0) { viewM = 11; viewY--; } renderCalendar(); });
   $("[data-next]").addEventListener("click", () => { if (++viewM > 11) { viewM = 0; viewY++; } renderCalendar(); });
+  if (DATA.offline) {
+    // Say so plainly instead of showing every date as open
+    const note = document.createElement("p");
+    note.className = "cal-offline";
+    note.innerHTML = `The latest dates and trips didn't load. <button type="button">Try again</button>`;
+    $(".cal-wrap").before(note);
+    $("button", note).addEventListener("click", () => location.reload());
+    $(".cal-legend").style.display = "none"; // the key means nothing without dates
+  }
   renderCalendar();
   renderUpcoming();
   renderTravel();
