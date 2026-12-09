@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Hand-drawn cursive K in red, fine pen. Drawn as strokes so it looks the same on every device. -->
-  <g fill="none" stroke="#c8102e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Hand-drawn cursive K in mauve-brown, fine pen. Drawn as strokes so it looks the same on every device. -->
+  <g fill="none" stroke="#7a564d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
     <!-- Entry flourish, stem and bottom curl -->
     <path d="M14 17C18 10 25 8 29 10C31 22 27 42 20 53C16 59 9 58 11 51"/>
     <!-- Arm, small turn and sweeping leg -->

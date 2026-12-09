@@ -94,14 +94,14 @@ export const ownerEmail = () => env("NOTIFY_EMAIL") || env("GMAIL_USER");
 // A simple, on-brand email layout.
 export function emailLayout(title, rows, footer = "") {
   const body = rows.map(([k, v]) =>
-    `<tr><td style="padding:8px 16px 8px 0;color:#7d716a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;vertical-align:top;white-space:nowrap">${esc(k)}</td>
-         <td style="padding:8px 0;color:#2b2321;font-size:15px;white-space:pre-wrap">${v}</td></tr>`).join("");
-  return `<div style="background:#f4ece0;padding:32px 16px;font-family:Helvetica,Arial,sans-serif">
-    <div style="max-width:560px;margin:0 auto;background:#fffdf9;border:1px solid #e5d9c9;padding:32px">
-      <p style="margin:0 0 6px;color:#8c6d4f;font-size:11px;letter-spacing:.28em;text-transform:uppercase">Khosi</p>
-      <h1 style="margin:0 0 20px;font-family:Georgia,serif;font-weight:normal;color:#2b2321;font-size:26px">${esc(title)}</h1>
+    `<tr><td style="padding:8px 16px 8px 0;color:#6f4f48;font-size:12px;letter-spacing:.12em;text-transform:uppercase;vertical-align:top;white-space:nowrap">${esc(k)}</td>
+         <td style="padding:8px 0;color:#3f2723;font-size:15px;white-space:pre-wrap">${v}</td></tr>`).join("");
+  return `<div style="background:#f8e0dc;padding:32px 16px;font-family:Helvetica,Arial,sans-serif">
+    <div style="max-width:560px;margin:0 auto;background:#fcf2ef;border:1px solid #ebc9c2;padding:32px">
+      <p style="margin:0 0 6px;color:#7a564d;font-size:11px;letter-spacing:.28em;text-transform:uppercase">Khosi</p>
+      <h1 style="margin:0 0 20px;font-family:Georgia,serif;font-weight:normal;color:#3f2723;font-size:26px">${esc(title)}</h1>
       <table style="border-collapse:collapse;width:100%">${body}</table>
-      ${footer ? `<p style="margin:24px 0 0;color:#2b2321;font-size:14px;line-height:1.6">${footer}</p>` : ""}
+      ${footer ? `<p style="margin:24px 0 0;color:#3f2723;font-size:14px;line-height:1.6">${footer}</p>` : ""}
     </div></div>`;
 }
 

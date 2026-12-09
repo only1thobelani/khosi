@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Khosi — Comp card</title>
-  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml" />
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     /* A4 landscape comp card. Filled in automatically from data.js. */
@@ -12,47 +12,47 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Jost", Arial, sans-serif; font-weight: 300;
-      background: #e9dfd1; color: #141210;
+      background: #f2d1cb; color: #3f2723;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .toolbar {
       display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;
-      padding: 1rem; color: #5c5650; font-size: .85rem; text-align: center;
+      padding: 1rem; color: #6f4f48; font-size: .85rem; text-align: center;
     }
     .toolbar button {
       font: 400 .72rem "Jost", sans-serif; letter-spacing: .2em; text-transform: uppercase;
-      background: #8c6d4f; color: #fff; border: none; padding: .9rem 1.6rem; cursor: pointer;
+      background: #7a564d; color: #fff; border: none; padding: .9rem 1.6rem; cursor: pointer;
     }
-    .back { color: #5c5650; text-decoration: none; letter-spacing: .1em; }
+    .back { color: #6f4f48; text-decoration: none; letter-spacing: .1em; }
     .sheet-wrap { overflow-x: auto; padding: 0 1rem 2rem; }
     .card {
       width: 297mm; height: 210mm; margin: 0 auto;
-      background: #f7f3ee;
+      background: #fcf2ef;
       display: grid; grid-template-columns: 1fr 1fr;
-      box-shadow: 0 30px 80px rgba(59,44,34,.18);
+      box-shadow: 0 30px 80px rgba(92,53,47,.18);
     }
     .photo { background-size: cover; background-position: center; }
     .ph {
       background:
         radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 55%),
-        linear-gradient(135deg, #ede1d1, #c9ae92 55%, #7d6450);
+        linear-gradient(135deg, #f6e1dc, #d2aaa0 55%, #886760);
     }
-    .ph.alt { background: radial-gradient(ellipse at 60% 30%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f2e9dc, #d6c3a8 60%, #9a8068); }
+    .ph.alt { background: radial-gradient(ellipse at 60% 30%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f8e8e4, #ddbdb4 60%, #9c786c); }
     .right { padding: 14mm 14mm 12mm; display: flex; flex-direction: column; }
-    .eyebrow { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: #8c6d4f; }
+    .eyebrow { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: #7a564d; }
     h1 { font: 400 58pt/1 "Cormorant Garamond", serif; letter-spacing: .04em; margin: 3mm 0 1mm; }
-    h1::first-letter { color: #8c6d4f; }
-    .loc { font: italic 14pt "Cormorant Garamond", serif; color: #5c5650; }
-    .rule { width: 18mm; height: .6mm; background: #8c6d4f; margin: 6mm 0; }
+    h1::first-letter { color: #7a564d; }
+    .loc { font: italic 14pt "Cormorant Garamond", serif; color: #6f4f48; }
+    .rule { width: 18mm; height: .6mm; background: #7a564d; margin: 6mm 0; }
     .stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
-    .stats span { display: block; font-size: 7pt; letter-spacing: .22em; text-transform: uppercase; color: #5c5650; }
+    .stats span { display: block; font-size: 7pt; letter-spacing: .22em; text-transform: uppercase; color: #6f4f48; }
     .stats strong { font: 500 15pt "Cormorant Garamond", serif; }
     .thumbs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 8mm 0 6mm; }
-    .contact { display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; border-top: .3mm solid #d9d0c5; padding-top: 4mm; }
+    .contact { display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; border-top: .3mm solid #ebc9c2; padding-top: 4mm; }
     @media print {
       body { background: none; }
       .toolbar { display: none; }
-      .back { color: #5c5650; text-decoration: none; letter-spacing: .1em; }
+      .back { color: #6f4f48; text-decoration: none; letter-spacing: .1em; }
     .sheet-wrap { padding: 0; overflow: visible; }
       .card { box-shadow: none; zoom: 1 !important; }
     }

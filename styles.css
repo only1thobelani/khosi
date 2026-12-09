@@ -2,40 +2,40 @@
    COLOURS — change these to restyle the whole site.
    ========================================================== */
 :root {
-  /* Cream and warm neutrals: mocha for accents, champagne gold for travel */
-  --ink: #2b2321;          /* espresso */
-  --ink-soft: #72655c;
-  --paper: #f6ecd9;        /* cream */
-  --paper-2: #efe2c8;      /* deeper cream */
-  --surface: #fbf5ea;      /* light cream: cards, calendar days */
-  --line: #e3d3b6;
-  --accent: #7f6146;       /* mocha: buttons, labels, lines */
-  --accent-dark: #634a34;  /* mocha, hover */
-  --gold: #8f6a2e;         /* champagne gold: travel */
-  --hero-tint: #f3e2c4;    /* warm cream used over the main photo */
-  --hold: #e2c48f;         /* champagne: provisional hold */
-  --booked-bg: #2b2321;
-  --booked-fg: #f6ecd9;
-  --stripe-a: #ede2cc;
-  --stripe-b: #dccbad;
-  --open-hover: #fdf7ec;
-  --nav-bg: rgba(246,236,217,.92);
-  --shadow: 59,44,34;      /* espresso, for soft shadows */
+  /* Blush and mauve, taken from the brand board: blush pink, mauve-brown, cocoa */
+  --ink: #3f2723;          /* deep cocoa: text */
+  --ink-soft: #6f4f48;     /* soft mauve-brown text */
+  --paper: #f8e0dc;        /* blush pink */
+  --paper-2: #f2d1cb;      /* deeper blush */
+  --surface: #fcf2ef;      /* blush white: cards, calendar days */
+  --line: #ebc9c2;
+  --accent: #7a564d;       /* mauve-brown: buttons, labels, lines */
+  --accent-dark: #5f4039;  /* mauve-brown, hover */
+  --gold: #884a42;         /* dusty rose: travel */
+  --hero-tint: #f8dcd9;    /* blush used over the main photo */
+  --hold: #e5b5ab;         /* rose: provisional hold */
+  --booked-bg: #5c352f;    /* cocoa */
+  --booked-fg: #fcf2ef;
+  --stripe-a: #f5ddd8;
+  --stripe-b: #e8c3bb;
+  --open-hover: #fef7f5;
+  --nav-bg: rgba(248,224,220,.92);
+  --shadow: 92,53,47;      /* cocoa, for soft shadows */
 
-  --intro-bg: radial-gradient(ellipse at center, #fbf3e3, #ecdcbc 75%);
+  --intro-bg: radial-gradient(ellipse at center, #fcefec, #f0cfc8 75%);
   --deep-bg:
-    radial-gradient(ellipse at 85% 0%, rgba(165,122,56,.12), transparent 55%),
-    radial-gradient(ellipse at 0% 100%, rgba(140,109,79,.14), transparent 60%),
-    #efe1c6;
-  --deep-line: #d2bd99;
+    radial-gradient(ellipse at 85% 0%, rgba(176,141,131,.16), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(138,100,91,.14), transparent 60%),
+    #f4d6d0;
+  --deep-line: #e0b8af;
   --feat-bg:
     radial-gradient(ellipse at 80% 0%, rgba(255,255,255,.7), transparent 60%),
-    linear-gradient(160deg, #f9efdc, #e9d4b0);
-  --feat-border: #d6bb8d;
-  --lb-bg: radial-gradient(ellipse at center, rgba(251,245,234,.97), rgba(236,222,194,.98));
-  --ph-a: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 55%), linear-gradient(135deg, #ede1d1, #c9ae92 55%, #7d6450);
-  --ph-b: radial-gradient(ellipse at 70% 25%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f2e9dc, #d6c3a8 60%, #9a8068);
-  --ph-c: radial-gradient(ellipse at 40% 30%, rgba(255,248,236,.5), transparent 55%), linear-gradient(135deg, #e2cfb4, #b39472 55%, #5f4a3b);
+    linear-gradient(160deg, #fcefec, #eecbc3);
+  --feat-border: #ddb2a8;
+  --lb-bg: radial-gradient(ellipse at center, rgba(252,242,239,.97), rgba(240,210,204,.98));
+  --ph-a: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.5), transparent 55%), linear-gradient(135deg, #f6e1dc, #d2aaa0 55%, #886760);
+  --ph-b: radial-gradient(ellipse at 70% 25%, rgba(255,255,255,.45), transparent 55%), linear-gradient(135deg, #f8e8e4, #ddbdb4 60%, #9c786c);
+  --ph-c: radial-gradient(ellipse at 40% 30%, rgba(255,248,246,.5), transparent 55%), linear-gradient(135deg, #ecd0c9, #b08d83 55%, #5c352f);
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
@@ -186,7 +186,7 @@ h2::after {
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(to top, rgba(40,30,24,.85) 0%, rgba(80,60,44,.32) 38%, transparent 72%),
+    linear-gradient(to top, rgba(48,28,25,.85) 0%, rgba(92,53,47,.32) 38%, transparent 72%),
     linear-gradient(to bottom, rgba(0,0,0,.4), transparent 22%);
 }
 .hero-text { position: relative; z-index: 2; padding: 0 4rem 6rem; max-width: 980px; }
@@ -351,9 +351,9 @@ h2::after {
 }
 .hero-alert[hidden] { display: none; }
 .hero-alert:hover { background: rgba(255,250,243,.26); border-color: #fff; }
-.pulse { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: #e2bf85; flex: none; }
+.pulse { position: relative; width: .5rem; height: .5rem; border-radius: 50%; background: #f6d4ca; flex: none; }
 .pulse::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e2bf85;
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #f6d4ca;
   animation: pulse 2s ease-out infinite;
 }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }

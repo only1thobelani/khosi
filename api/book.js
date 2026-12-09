@@ -67,8 +67,8 @@ export default async function handler(req, res) {
       to: ownerEmail(), replyTo: f.email,
       subject: `${instant ? "New booking" : "Booking request"} · ${f.company || f.name} · ${when}`,
       html: emailLayout(alertTitle, details,
-        instant ? `It's now marked Booked on your calendar. <a href="${admin}" style="color:#8c6d4f">Open your Khosi area</a>.`
-                : `Accept or decline it in <a href="${admin}" style="color:#8c6d4f">your Khosi area</a>. Reply to this email to answer ${esc(f.name)} directly.`)
+        instant ? `It's now marked Booked on your calendar. <a href="${admin}" style="color:#7a564d">Open your Khosi area</a>.`
+                : `Accept or decline it in <a href="${admin}" style="color:#7a564d">your Khosi area</a>. Reply to this email to answer ${esc(f.name)} directly.`)
     }));
     await quietly("WhatsApp alert", () => sendWhatsApp(
       `${instant ? "📅 New booking" : "📩 Booking request"}\n${when}\n${f.name}${f.company ? " · " + f.company : ""}\n${f.type || ""}${f.location ? " · " + f.location : ""}\n${f.email}${f.phone ? " · " + f.phone : ""}\n${instant ? "" : "Approve: " + admin}`
