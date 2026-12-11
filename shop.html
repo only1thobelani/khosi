@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shop · Khosi</title>
+  <meta name="description" content="Prints, merch and more from Khosi." />
+  <meta name="theme-color" content="#f8e0dc" />
+  <link rel="icon" href="favicon.svg?v=5" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="shop.css" />
+</head>
+<body class="shop-page">
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="index.html" class="logo">KHOSI</a>
+    <nav>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="index.html#book">Book</a>
+      <button class="bag-btn" data-bag-open aria-label="Open your bag">
+        Bag <span class="bag-count" data-bag-count>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="section shop" id="top">
+    <div class="section-head">
+      <p class="eyebrow">Shop</p>
+      <h2>The <em>Khosi</em> edit</h2>
+      <p class="section-sub">Signed prints, pieces from set and a few favourite things. Add what you like to your bag and send your order: Khosi will reply with payment and delivery details.</p>
+      <p class="draft-note" data-shop-sample hidden>Sample products for now: Khosi's own pieces are coming soon.</p>
+    </div>
+
+    <div class="shop-filters" data-shop-filters role="tablist" aria-label="Filter products"></div>
+    <div class="products" data-products></div>
+  </main>
+
+  <footer class="footer">
+    <span data-name>Khosi</span>
+    <a data-email></a>
+    <a href="index.html">Portfolio</a>
+    <span>© <span data-year></span></span>
+  </footer>
+
+  <!-- BAG -->
+  <div class="bag-scrim" data-bag-scrim hidden></div>
+  <aside class="bag" data-bag aria-label="Your bag" aria-hidden="true">
+    <div class="bag-head">
+      <h3 data-bag-title>Your bag</h3>
+      <button class="bag-close" data-bag-close aria-label="Close bag">×</button>
+    </div>
+
+    <!-- step 1: items -->
+    <div class="bag-step" data-step="items">
+      <ul class="bag-items" data-bag-items></ul>
+      <div class="bag-foot">
+        <p class="bag-total"><span>Subtotal</span><strong data-bag-total>R0</strong></p>
+        <p class="bag-fine">Delivery is added when Khosi confirms your order.</p>
+        <button class="btn btn-red bag-go" data-checkout>Checkout</button>
+      </div>
+    </div>
+
+    <!-- step 2: details -->
+    <form class="bag-step book-form order-form" data-step="details" data-order-form hidden>
+      <button type="button" class="bag-back full" data-back>‹ Back to bag</button>
+      <label class="full">Your name<input name="name" required autocomplete="name" /></label>
+      <label class="full">Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label class="full">Phone / WhatsApp<input name="phone" type="tel" placeholder="Optional" autocomplete="tel" /></label>
+      <label class="full">Delivery
+        <select name="delivery" data-delivery>
+          <option value="courier">Courier to my address</option>
+          <option value="collect">Collect in Johannesburg</option>
+        </select>
+      </label>
+      <label class="full" data-address>Delivery address<textarea name="address" rows="3" autocomplete="street-address"></textarea></label>
+      <label class="full">Note<textarea name="note" rows="2" placeholder="Optional: a name to sign a print to, gift message…"></textarea></label>
+      <p class="form-warning full" data-order-warning></p>
+      <div class="bag-foot full">
+        <p class="bag-total"><span>Subtotal</span><strong data-bag-total>R0</strong></p>
+        <button type="submit" class="btn btn-red bag-go" data-send-order>Send order</button>
+      </div>
+    </form>
+
+    <!-- step 3: sent -->
+    <div class="bag-step bag-done" data-step="done" hidden>
+      <p class="eyebrow">Order sent</p>
+      <p class="bag-done-text" data-done-text></p>
+      <button class="btn btn-line" data-bag-close>Keep shopping</button>
+    </div>
+  </aside>
+
+  <div class="toast" data-toast role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="shop-data.js"></script>
+  <script src="store.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>
